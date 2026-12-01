@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 API_CLIENT_DIR=api-client
-API_VERSION=${1:-1.1.0}
+API_VERSION=${1:-1.2.0}
 SPEC_NAME=${2:-beef}
 rm -rf $API_CLIENT_DIR
 
@@ -23,6 +23,11 @@ const schemas = spec.components?.schemas ?? {};
 const isEmptyObject = (s) =>
   s && s.type === "object" && s.properties && Object.keys(s.properties).length === 0 && s.additionalProperties === false;
 const resolve = (s) => (s && s.$ref ? schemas[s.$ref.split("/").pop()] : s);
+// A oneOf branch that is itself only a oneOf (e.g. electricity "Market based" -> ACT / outside the ACT)
+// gets its variants merged into one class whose properties are all required, so even a
+// location-based value fails to parse. Hoist the nested variants into the parent oneOf instead.
+const flattenNestedOneOf = (s) =>
+  s && Array.isArray(s.oneOf) && !s.properties && !s.$ref ? s.oneOf.flatMap(flattenNestedOneOf) : [s];
 const walk = (o) => {
   if (Array.isArray(o)) return o.forEach(walk);
   if (o && typeof o === "object") {
@@ -30,6 +35,7 @@ const walk = (o) => {
     if (o.format === "date" && "pattern" in o) delete o.pattern;
     if (Array.isArray(o.type) && o.type.length > 1) delete o.type;
     if (Array.isArray(o.oneOf) && o.oneOf.some(isEmptyObject)) o.oneOf = o.oneOf.filter((s) => !isEmptyObject(s));
+    if (Array.isArray(o.oneOf)) o.oneOf = o.oneOf.flatMap(flattenNestedOneOf);
     if (o.discriminator && Array.isArray(o.oneOf)) {
       for (const variant of o.oneOf.map(resolve)) {
         const prop = variant?.properties?.[o.discriminator.propertyName];

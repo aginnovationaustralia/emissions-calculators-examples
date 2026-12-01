@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 API_CLIENT_DIR=api-client
-API_VERSION=${1:-1.1.0}
+API_VERSION=${1:-1.2.0}
 SPEC_NAME=${2:-beef}
 rm -rf $API_CLIENT_DIR
 
@@ -30,6 +30,7 @@ npm -g install @openapitools/openapi-generator-cli
 openapi-generator-cli generate \
   -i $SPEC_FILE \
   -g php-nextgen \
+  -t templates \
   -o $API_CLIENT_DIR \
   --global-property apiTests=false,apiDocs=false,modelTests=false,modelDocs=false
 

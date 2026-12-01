@@ -189,7 +189,7 @@ def test_beef_api():
     """Test the beef API endpoint with valid input"""
     
     configuration = openapi_client.Configuration(
-        host="https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.1-beta",
+        host="https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.2.0",
         cert_file="cert.pem",
         key_file="key.pem",
     )

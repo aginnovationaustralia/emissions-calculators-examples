@@ -180,7 +180,7 @@ JSON;
 
     // Configure API
     $config = Configuration::getDefaultConfiguration();
-    $config->setHost('https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.1-beta');
+    $config->setHost('https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.2.0');
 
     // Initialize API, authenticating via mTLS with the client certificate and key
     $client = new Client([

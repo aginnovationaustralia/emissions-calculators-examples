@@ -9,10 +9,10 @@ info:
   license:
     name: CC-BY-4.0
   title: AIA VEERG Emissions Calculator API - beef
-  version: 1.1.0
+  version: 1.2.0
 servers:
 - description: Production Server
-  url: https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.1-beta
+  url: https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.2.0
 tags:
 - description: AIA VEERG Emissions Calculator API - beef
   name: AIA VEERG Emissions Calculators
@@ -43,8 +43,6 @@ paths:
                   carbonMassInDebrisPreviousYearTonnesPerHectare:
                     value: 0
                     quality: {}
-                  isInLeachingZone: true
-                  region: Arnhem Coast
                   massCH4FromBiomassBurningTonnesPerHectare:
                     value: 0
                     quality: {}
@@ -54,6 +52,8 @@ paths:
                   areaBurntHectares:
                     value: 0
                     quality: {}
+                  isInLeachingZone: true
+                  region: Arnhem Coast
                   type: landClearingForestToCropland
                   cropProductionSystem: Irrigated crop
                 burning:
@@ -94,7 +94,7 @@ paths:
                 electricityPurchasedKilowattHours:
                   value: 0
                   quality: {}
-                region: NSW
+                region: ACT
               herds:
               - id: ""
                 electricityAllocation:
@@ -124,6 +124,7 @@ paths:
                     amountTonnes:
                       value: 0
                       quality: {}
+                  isInMetroRegion: false
                 lime:
                   applications:
                   - massAppliedKilograms:
@@ -187,11 +188,10 @@ paths:
                       amountTonnes:
                         value: 0
                         quality: {}
+                    isInMetroRegion: false
                 otherPurchasedGoodsAndServices:
-                - quantity:
-                    value: 0
-                    quality: {}
-                  emissionFactor:
+                - seedType: Barley grain (for seed)
+                  quantityKilograms:
                     value: 0
                     quality: {}
                 waste:
@@ -280,8 +280,25 @@ paths:
                                   quality: {}
                                 manureAllocations:
                                   outdoorAndFreeRange:
-                                    value: 0
-                                    quality: {}
+                                    manureAllocated:
+                                      value: 0
+                                      quality: {}
+                                    treatmentStage2Allocations:
+                                      directApplication:
+                                        value: 0
+                                        quality: {}
+                                      anaerobicLagoon:
+                                        value: 0
+                                        quality: {}
+                                      digester:
+                                        value: 0
+                                        quality: {}
+                                      pitStorage:
+                                        value: 0
+                                        quality: {}
+                                      solidStorage:
+                                        value: 0
+                                        quality: {}
                                   solidStorage:
                                     manureAllocated:
                                       value: 0
@@ -385,8 +402,25 @@ paths:
                                   quality: {}
                                 manureAllocations:
                                   outdoorAndFreeRange:
-                                    value: 0
-                                    quality: {}
+                                    manureAllocated:
+                                      value: 0
+                                      quality: {}
+                                    treatmentStage2Allocations:
+                                      directApplication:
+                                        value: 0
+                                        quality: {}
+                                      anaerobicLagoon:
+                                        value: 0
+                                        quality: {}
+                                      digester:
+                                        value: 0
+                                        quality: {}
+                                      pitStorage:
+                                        value: 0
+                                        quality: {}
+                                      solidStorage:
+                                        value: 0
+                                        quality: {}
                                   solidStorage:
                                     manureAllocated:
                                       value: 0
@@ -490,8 +524,25 @@ paths:
                                   quality: {}
                                 manureAllocations:
                                   outdoorAndFreeRange:
-                                    value: 0
-                                    quality: {}
+                                    manureAllocated:
+                                      value: 0
+                                      quality: {}
+                                    treatmentStage2Allocations:
+                                      directApplication:
+                                        value: 0
+                                        quality: {}
+                                      anaerobicLagoon:
+                                        value: 0
+                                        quality: {}
+                                      digester:
+                                        value: 0
+                                        quality: {}
+                                      pitStorage:
+                                        value: 0
+                                        quality: {}
+                                      solidStorage:
+                                        value: 0
+                                        quality: {}
                                   solidStorage:
                                     manureAllocated:
                                       value: 0
@@ -595,8 +646,25 @@ paths:
                                   quality: {}
                                 manureAllocations:
                                   outdoorAndFreeRange:
-                                    value: 0
-                                    quality: {}
+                                    manureAllocated:
+                                      value: 0
+                                      quality: {}
+                                    treatmentStage2Allocations:
+                                      directApplication:
+                                        value: 0
+                                        quality: {}
+                                      anaerobicLagoon:
+                                        value: 0
+                                        quality: {}
+                                      digester:
+                                        value: 0
+                                        quality: {}
+                                      pitStorage:
+                                        value: 0
+                                        quality: {}
+                                      solidStorage:
+                                        value: 0
+                                        quality: {}
                                   solidStorage:
                                     manureAllocated:
                                       value: 0
@@ -733,6 +801,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   manureManagementCH4:
@@ -756,6 +827,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   manureAtmosphericDepositionN2O:
@@ -779,6 +853,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   manureLeachingRunoffN2O:
@@ -802,6 +879,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   manureSoilDirectN2O:
@@ -825,6 +905,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   fuelTransportCO2:
@@ -848,6 +931,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   fuelTransportCH4:
@@ -871,6 +957,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   fuelTransportN2O:
@@ -894,6 +983,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   fuelStationaryCO2:
@@ -917,6 +1009,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   fuelStationaryCH4:
@@ -940,6 +1035,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   fuelStationaryN2O:
@@ -963,6 +1061,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   limeCO2:
@@ -986,6 +1087,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   inorganicFertiliserN2O:
@@ -1009,6 +1113,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   inorganicFertiliserCO2:
@@ -1032,6 +1139,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   organicFertiliserN2O:
@@ -1055,6 +1165,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   inorganicFertiliserAtmosphericDepositionN2O:
@@ -1078,6 +1191,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   organicFertiliserAtmosphericDepositionN2O:
@@ -1101,6 +1217,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   fertiliserLeachingAndRunoffN2O:
@@ -1124,6 +1243,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   residueLeachingAndRunoffN2O:
@@ -1147,6 +1269,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   pastureResidueN2O:
@@ -1170,6 +1295,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   solidWasteCO2:
@@ -1193,6 +1321,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   solidWasteCH4:
@@ -1216,6 +1347,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   solidWasteN2O:
@@ -1239,6 +1373,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   woodyCarbonStocksCO2:
@@ -1262,6 +1399,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   biomassBurningCH4:
@@ -1285,6 +1425,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   biomassBurningN2O:
@@ -1308,6 +1451,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   soilOrganicStockLossesCO2:
@@ -1331,6 +1477,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   harvestedWoodProductsCO2:
@@ -1354,6 +1503,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   nitrogenMineralisationSoilLossesN2O:
@@ -1377,6 +1529,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   leachingAndRunoffSoilLossesN2O:
@@ -1400,6 +1555,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   savannaFireWoodyCarbonStocksCO2e:
@@ -1423,6 +1581,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   savannaFireBiomassBurningCO2e:
@@ -1446,6 +1607,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   perennialWoodyCropsRemovalsCO2:
@@ -1469,6 +1633,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   perennialWoodyCropsEmissionsCO2:
@@ -1492,6 +1659,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                 scope2:
@@ -1516,6 +1686,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   total:
@@ -1544,6 +1717,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   purchasedFeed:
@@ -1567,6 +1743,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   purchasedMineralSupplements:
@@ -1590,6 +1769,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   fertiliser:
@@ -1613,6 +1795,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   agrichemicals:
@@ -1636,6 +1821,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   soilAmeliorants:
@@ -1659,6 +1847,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   services:
@@ -1682,6 +1873,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   solidWaste:
@@ -1705,6 +1899,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   fuel:
@@ -1728,6 +1925,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   electricity:
@@ -1751,6 +1951,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                   otherPurchasedGoodsAndServices:
@@ -1774,6 +1977,9 @@ paths:
                         Spatial: "1"
                         SampleSize: "1"
                         Scope3: "1"
+                    intermediates:
+                    - name: ""
+                      value: 1
                     method: "1"
                     amountGasKgMethod1: 1
                 intermediate:
@@ -1810,6 +2016,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     manureManagementCH4:
@@ -1833,6 +2042,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     manureAtmosphericDepositionN2O:
@@ -1856,6 +2068,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     manureLeachingRunoffN2O:
@@ -1879,6 +2094,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     manureSoilDirectN2O:
@@ -1902,6 +2120,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     fuelTransportCO2:
@@ -1925,6 +2146,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     fuelTransportCH4:
@@ -1948,6 +2172,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     fuelTransportN2O:
@@ -1971,6 +2198,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     fuelStationaryCO2:
@@ -1994,6 +2224,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     fuelStationaryCH4:
@@ -2017,6 +2250,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     fuelStationaryN2O:
@@ -2040,6 +2276,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     limeCO2:
@@ -2063,6 +2302,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     inorganicFertiliserN2O:
@@ -2086,6 +2328,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     inorganicFertiliserCO2:
@@ -2109,6 +2354,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     organicFertiliserN2O:
@@ -2132,6 +2380,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     inorganicFertiliserAtmosphericDepositionN2O:
@@ -2155,6 +2406,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     organicFertiliserAtmosphericDepositionN2O:
@@ -2178,6 +2432,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     fertiliserLeachingAndRunoffN2O:
@@ -2201,6 +2458,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     residueLeachingAndRunoffN2O:
@@ -2224,6 +2484,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     pastureResidueN2O:
@@ -2247,6 +2510,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     solidWasteCO2:
@@ -2270,6 +2536,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     solidWasteCH4:
@@ -2293,6 +2562,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     solidWasteN2O:
@@ -2316,6 +2588,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                   scope2:
@@ -2340,6 +2615,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     total:
@@ -2368,6 +2646,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     purchasedFeed:
@@ -2391,6 +2672,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     purchasedMineralSupplements:
@@ -2414,6 +2698,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     fertiliser:
@@ -2437,6 +2724,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     agrichemicals:
@@ -2460,6 +2750,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     soilAmeliorants:
@@ -2483,6 +2776,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     services:
@@ -2506,6 +2802,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     solidWaste:
@@ -2529,6 +2828,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     fuel:
@@ -2552,6 +2854,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     electricity:
@@ -2575,6 +2880,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                     otherPurchasedGoodsAndServices:
@@ -2598,6 +2906,9 @@ paths:
                           Spatial: "1"
                           SampleSize: "1"
                           Scope3: "1"
+                      intermediates:
+                      - name: ""
+                        value: 1
                       method: "1"
                       amountGasKgMethod1: 1
                   net:
@@ -2809,6 +3120,7 @@ components:
       type: string
     ElectricityRegion:
       enum:
+      - ACT
       - NSW
       - VIC
       - QLD
@@ -2817,7 +3129,22 @@ components:
       - WA_SW
       - TAS
       - NT
-      - ACT
+      - National
+      type: string
+    PercentageNumberInput:
+      maximum: 100
+      minimum: 0
+      type: number
+    ElectricityRegionExcludingACT:
+      enum:
+      - NSW
+      - VIC
+      - QLD
+      - SA
+      - WA_NW
+      - WA_SW
+      - TAS
+      - NT
       - National
       type: string
     ProportionNumberInput:
@@ -2846,7 +3173,6 @@ components:
       oneOf:
       - $ref: "#/components/schemas/Beef_classes_with_seasonal_input"
       - $ref: "#/components/schemas/Beef_classes_with_monthly_input"
-      title: Beef periodic class input
     BeefClassSeasonalInput:
       additionalProperties: false
       properties:
@@ -3043,6 +3369,15 @@ components:
             $ref: "#/components/schemas/FuelInput_stationary_inner"
           type: array
           default: null
+        isInMetroRegion:
+          default: false
+          description: "For more accurate scope 3 emission factors for natural gas\
+            \ consumption, is the location in a Metro region? Metro is defined as\
+            \ located on or east of the dividing range in NSW, including Canberra\
+            \ and Queanbeyan, Melbourne, Brisbane, Adelaide or Perth"
+          type: boolean
+          x-modules:
+          - "15.10"
       required:
       - stationary
       - transport
@@ -3136,6 +3471,11 @@ components:
       - Liquefied petroleum gas
       - Naphtha
       - Other petroleum products
+      - Biodiesel
+      - Ethanol
+      - Other biofuels
+      - Renewable aviation kerosene
+      - Renewable diesel
       type: string
     FuelStationaryMassBasedLiquidType:
       enum:
@@ -3144,6 +3484,10 @@ components:
       - Petroleum coke
       - Refinery gas and liquids
       - Refinery coke
+      type: string
+    FuelStationaryGaseousType:
+      enum:
+      - Natural gas via pipeline
       type: string
     LimeAmeliorant:
       enum:
@@ -3166,6 +3510,7 @@ components:
       enum:
       - beefPrime
       - beefWeaned
+      - beefManufacturing
       type: string
     ExtendedRegion:
       enum:
@@ -3204,6 +3549,17 @@ components:
       - autumn
       - winter
       type: string
+    State:
+      enum:
+      - ACT
+      - TAS
+      - NSW
+      - VIC
+      - QLD
+      - SA
+      - WA
+      - NT
+      type: string
     PurchasedFeedListInput:
       items:
         $ref: "#/components/schemas/PurchasedFeedListInput_inner"
@@ -3240,6 +3596,7 @@ components:
       - "2,4-D"
       - Atrazine
       - Diuron
+      - Glyphosate
       - Mancozeb
       - MCPA
       - Metolachlor
@@ -3264,9 +3621,45 @@ components:
             $ref: "#/components/schemas/ServicesFuelInput_stationary_inner"
           type: array
           default: null
+        isInMetroRegion:
+          default: false
+          description: "For more accurate scope 3 emission factors for natural gas\
+            \ consumption, is the location in a Metro region? Metro is defined as\
+            \ located on or east of the dividing range in NSW, including Canberra\
+            \ and Queanbeyan, Melbourne, Brisbane, Adelaide or Perth"
+          type: boolean
+          x-modules:
+          - "15.7"
       required:
       - stationary
       - transport
+    OtherPurchasedSeedType:
+      enum:
+      - Barley grain (for seed)
+      - Maize grain (for seed)
+      - Oat grain (for seed)
+      - Sorghum grain (for seed)
+      - Wheat grain (for seed)
+      type: string
+    OtherPurchasedMiscellaneousType:
+      enum:
+      - Animal ear tags (large)
+      - Animal ear tags (small)
+      - Nylon netting
+      type: string
+    OtherPurchasedCleaningChemicalType:
+      enum:
+      - Alkaline cleaner
+      - Bleach
+      - Phosphoric acid
+      type: string
+    OtherPurchasedPharmacyChemicalType:
+      enum:
+      - "Parasite control for cattle (external), dipping"
+      - Parasite control for cattle (internal)
+      - Parasite control for sheep (external)
+      - Parasite control for sheep (internal)
+      type: string
     SolidWasteNonStreamType:
       enum:
       - Food waste
@@ -3347,7 +3740,6 @@ components:
       - Calcium Ammonium Nitrate (CAN)
       - Calcium Nitrate
       - Single Super Phosphate
-      - Ammonium Sulfate
       type: string
     InorganicFertiliserComponentTypeRegional:
       enum:
@@ -3370,6 +3762,7 @@ components:
       - Calcium Ammonium Nitrate
       - Sulphate of Ammonia
       - Single superphosphate
+      - Calcium nitrate
       - Nitrogen - Generic
       - Nitrogen - Nitrate
       - Nitrogen - Ammonia
@@ -3404,10 +3797,10 @@ components:
       - $ref: "#/components/schemas/Dairy_manure"
       - $ref: "#/components/schemas/Feedlot_manure"
       - $ref: "#/components/schemas/Poultry_manure"
-    PercentageNumberInput:
-      maximum: 100
-      minimum: 0
-      type: number
+    PigsClassManureAllocationsFertiliserInput:
+      oneOf:
+      - $ref: "#/components/schemas/Method_1__solids_separation_flag_"
+      - $ref: "#/components/schemas/Method_2__measured_fractions_"
     DairyCattleBreed:
       enum:
       - Medium Friesian
@@ -3436,6 +3829,11 @@ components:
       - Pigs
       - Sheep
       - Horses/Mules
+      type: string
+    OrganicFertiliserTypeWithoutDefaults:
+      enum:
+      - Other livestock manure
+      - Other organic fertiliser
       type: string
     InorganicFertiliserProductionSystem:
       enum:
@@ -3488,6 +3886,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         manureManagementCH4:
@@ -3519,6 +3922,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         manureAtmosphericDepositionN2O:
@@ -3550,6 +3958,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         manureLeachingRunoffN2O:
@@ -3581,6 +3994,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         manureSoilDirectN2O:
@@ -3612,6 +4030,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         fuelTransportCO2:
@@ -3643,6 +4066,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         fuelTransportCH4:
@@ -3674,6 +4102,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         fuelTransportN2O:
@@ -3705,6 +4138,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         fuelStationaryCO2:
@@ -3736,6 +4174,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         fuelStationaryCH4:
@@ -3767,6 +4210,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         fuelStationaryN2O:
@@ -3798,6 +4246,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         limeCO2:
@@ -3829,6 +4282,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         inorganicFertiliserN2O:
@@ -3860,6 +4318,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         inorganicFertiliserCO2:
@@ -3891,6 +4354,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         organicFertiliserN2O:
@@ -3922,6 +4390,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         inorganicFertiliserAtmosphericDepositionN2O:
@@ -3953,6 +4426,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         organicFertiliserAtmosphericDepositionN2O:
@@ -3984,6 +4462,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         fertiliserLeachingAndRunoffN2O:
@@ -4015,6 +4498,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         residueLeachingAndRunoffN2O:
@@ -4046,6 +4534,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         pastureResidueN2O:
@@ -4077,6 +4570,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         solidWasteCO2:
@@ -4108,6 +4606,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         solidWasteCH4:
@@ -4139,6 +4642,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         solidWasteN2O:
@@ -4170,6 +4678,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         woodyCarbonStocksCO2:
@@ -4201,6 +4714,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         biomassBurningCH4:
@@ -4232,6 +4750,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         biomassBurningN2O:
@@ -4263,6 +4786,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         soilOrganicStockLossesCO2:
@@ -4294,6 +4822,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         harvestedWoodProductsCO2:
@@ -4325,6 +4858,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         nitrogenMineralisationSoilLossesN2O:
@@ -4356,6 +4894,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         leachingAndRunoffSoilLossesN2O:
@@ -4387,6 +4930,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         savannaFireWoodyCarbonStocksCO2e:
@@ -4418,6 +4966,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         savannaFireBiomassBurningCO2e:
@@ -4449,6 +5002,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         perennialWoodyCropsRemovalsCO2:
@@ -4480,6 +5038,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         perennialWoodyCropsEmissionsCO2:
@@ -4511,6 +5074,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
       properties:
@@ -4663,6 +5231,11 @@ components:
           - modules
           - modules
           quality: ""
+        intermediates:
+        - name: name
+          value: ""
+        - name: name
+          value: ""
         method: method
         amountGasKgMethod1: 3.616076749251911
       properties:
@@ -4701,6 +5274,13 @@ components:
             $ref: "#/components/schemas/OutputInput"
           type: array
           default: null
+        intermediates:
+          description: "Significant values calculated part way through this calculation,\
+            \ such as the parts of a total"
+          items:
+            $ref: "#/components/schemas/OutputIntermediate"
+          type: array
+          default: null
         method:
           description: "The calculation method used to produce amountGasKg. Method\
             \ 2 uses more specific, optional inputs"
@@ -4714,6 +5294,7 @@ components:
       - amountTonnesCO2e
       - constants
       - inputs
+      - intermediates
       - method
       - references
       title: Method 1
@@ -4774,6 +5355,20 @@ components:
       - modules
       - name
       - value
+    OutputIntermediate:
+      additionalProperties: false
+      example:
+        name: name
+        value: ""
+      properties:
+        name:
+          description: Name of the intermediate value
+          type: string
+        value:
+          description: Value calculated during the calculation
+      required:
+      - name
+      - value
     OutputMethod2:
       additionalProperties: false
       properties:
@@ -4812,6 +5407,13 @@ components:
             $ref: "#/components/schemas/OutputInput"
           type: array
           default: null
+        intermediates:
+          description: "Significant values calculated part way through this calculation,\
+            \ such as the parts of a total"
+          items:
+            $ref: "#/components/schemas/OutputIntermediate"
+          type: array
+          default: null
         method:
           description: "The calculation method used to produce amountGasKg. Method\
             \ 2 uses more specific, optional inputs"
@@ -4829,6 +5431,7 @@ components:
       - amountTonnesCO2e
       - constants
       - inputs
+      - intermediates
       - method
       - references
       title: Method 2
@@ -4867,6 +5470,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         total:
@@ -5043,7 +5651,7 @@ components:
       - method
       - region
       title: Location based
-    Market_based_electricityPurchasedKilowattHours:
+    Market_based__ACT__electricityPurchasedKilowattHours:
       additionalProperties: false
       description: Electricity use (kilowatt-hours)
       properties:
@@ -5060,7 +5668,7 @@ components:
       - "14.1"
       - "15.11"
       x-units: kilowatt-hours
-    Market_based_recsSurrenderedMegawattHours:
+    Market_based__ACT__recsSurrenderedMegawattHours:
       additionalProperties: {}
       description: Number of eligible Renewable Energy Certificates voluntarily surrendered
         in the reporting year (megawatt-hours)
@@ -5078,7 +5686,7 @@ components:
       - "14.1"
       - "15.11"
       x-units: megawatt-hours
-    Market_based_recsOnsiteMegawattHours:
+    Market_based__ACT__recsOnsiteMegawattHours:
       additionalProperties: {}
       description: Number eligible Renewable Energy Certificates that have been or
         will be issued for electricity produced on-site during the year and consumed
@@ -5097,7 +5705,48 @@ components:
       - "14.1"
       - "15.11"
       x-units: megawatt-hours
-    Market_based:
+    Market_based__ACT__renewablePowerPercentage:
+      additionalProperties: {}
+      description: "Renewable Power Percentage (RPP) under the Large-scale Renewable\
+        \ Energy Target for the reporting year, from 0 to 100, as published annually\
+        \ by the Clean Energy Regulator. If not supplied, the built-in value for 2026\
+        \ (16.67%) is used. (percentage)"
+      properties:
+        value:
+          maximum: 100
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "14.1"
+      - "15.11"
+      x-units: percentage
+    Market_based__ACT__jurisdictionalRenewablePowerPercentage:
+      additionalProperties: {}
+      description: "Jurisdictional Renewable Power Percentage (JRPP) for the reporting\
+        \ year, from 0 to 100. If not supplied, the built-in value for 2026 (76.13%)\
+        \ is used. (percentage)"
+      properties:
+        value:
+          maximum: 100
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "14.1"
+      - "15.11"
+      x-units: percentage
+    Market_based__ACT_:
       additionalProperties: {}
       properties:
         method:
@@ -5105,14 +5754,107 @@ components:
           - market
           type: string
         electricityPurchasedKilowattHours:
-          $ref: "#/components/schemas/Market_based_electricityPurchasedKilowattHours"
+          $ref: "#/components/schemas/Market_based__ACT__electricityPurchasedKilowattHours"
         recsSurrenderedMegawattHours:
-          $ref: "#/components/schemas/Market_based_recsSurrenderedMegawattHours"
+          $ref: "#/components/schemas/Market_based__ACT__recsSurrenderedMegawattHours"
         recsOnsiteMegawattHours:
-          $ref: "#/components/schemas/Market_based_recsOnsiteMegawattHours"
+          $ref: "#/components/schemas/Market_based__ACT__recsOnsiteMegawattHours"
+        renewablePowerPercentage:
+          $ref: "#/components/schemas/Market_based__ACT__renewablePowerPercentage"
+        region:
+          description: "The state, territory or electricity grid the electricity is\
+            \ purchased in"
+          enum:
+          - ACT
+          type: string
+          x-modules:
+          - "14.1"
+          - "15.11"
+        jurisdictionalRenewablePowerPercentage:
+          $ref: "#/components/schemas/Market_based__ACT__jurisdictionalRenewablePowerPercentage"
+      required:
+      - electricityPurchasedKilowattHours
+      - method
+      - recsOnsiteMegawattHours
+      - recsSurrenderedMegawattHours
+      - region
+      title: Market based (ACT)
+    Market_based__outside_the_ACT__recsSurrenderedMegawattHours:
+      additionalProperties: false
+      description: Number of eligible Renewable Energy Certificates voluntarily surrendered
+        in the reporting year (megawatt-hours)
+      properties:
+        value:
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "14.1"
+      - "15.11"
+      x-units: megawatt-hours
+    Market_based__outside_the_ACT__recsOnsiteMegawattHours:
+      additionalProperties: false
+      description: Number eligible Renewable Energy Certificates that have been or
+        will be issued for electricity produced on-site during the year and consumed
+        by the entity (megawatt-hours)
+      properties:
+        value:
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "14.1"
+      - "15.11"
+      x-units: megawatt-hours
+    Market_based__outside_the_ACT__renewablePowerPercentage:
+      additionalProperties: false
+      description: "Renewable Power Percentage (RPP) under the Large-scale Renewable\
+        \ Energy Target for the reporting year, from 0 to 100, as published annually\
+        \ by the Clean Energy Regulator. If not supplied, the built-in value for 2026\
+        \ (16.67%) is used. (percentage)"
+      properties:
+        value:
+          maximum: 100
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "14.1"
+      - "15.11"
+      x-units: percentage
+    Market_based__outside_the_ACT_:
+      additionalProperties: {}
+      properties:
+        method:
+          enum:
+          - market
+          type: string
+        electricityPurchasedKilowattHours:
+          $ref: "#/components/schemas/Market_based__ACT__electricityPurchasedKilowattHours"
+        recsSurrenderedMegawattHours:
+          $ref: "#/components/schemas/Market_based__outside_the_ACT__recsSurrenderedMegawattHours"
+        recsOnsiteMegawattHours:
+          $ref: "#/components/schemas/Market_based__outside_the_ACT__recsOnsiteMegawattHours"
+        renewablePowerPercentage:
+          $ref: "#/components/schemas/Market_based__outside_the_ACT__renewablePowerPercentage"
         region:
           allOf:
-          - $ref: "#/components/schemas/ElectricityRegion"
+          - $ref: "#/components/schemas/ElectricityRegionExcludingACT"
           description: "The state, territory or electricity grid the electricity is\
             \ purchased in"
           x-modules:
@@ -5124,11 +5866,12 @@ components:
       - recsOnsiteMegawattHours
       - recsSurrenderedMegawattHours
       - region
-      title: Market based
+      title: Market based (outside the ACT)
     post_beef_request_electricity:
       oneOf:
       - $ref: "#/components/schemas/Location_based"
-      - $ref: "#/components/schemas/Market_based"
+      - $ref: "#/components/schemas/Market_based__ACT_"
+      - $ref: "#/components/schemas/Market_based__outside_the_ACT_"
     post_beef_request_herds_inner_electricityAllocation:
       additionalProperties: {}
       description: Share of electricity emissions to allocate to this activity. Refer
@@ -5513,12 +6256,19 @@ components:
           description: The category of the purchased animals
           x-modules:
           - "15.1"
+        state:
+          allOf:
+          - $ref: "#/components/schemas/State"
+          description: The origin state of the purchased livestock
+          x-modules:
+          - "15.1"
         method2LiveweightKilograms:
           $ref: "#/components/schemas/Method_1_emission_factor__method_2_liveweight_method2LiveweightKilograms"
       required:
       - category
       - headPurchased
       - method2LiveweightKilograms
+      - state
       - type
       title: "Method 1 emission factor, method 2 liveweight"
     Method_2_emission_factor__method_1_liveweight_method2EmissionFactor:
@@ -5768,7 +6518,125 @@ components:
           $ref: "#/components/schemas/ServicesFuelInput"
       required:
       - fuel
-    post_beef_request_herds_inner_otherPurchasedGoodsAndServices_inner_quantity:
+    Seed_quantityKilograms:
+      additionalProperties: {}
+      description: "The mass of seed purchased, in kilograms (kg). (kilograms seed)"
+      properties:
+        value:
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "15.9"
+      x-units: kilograms seed
+    Seed:
+      additionalProperties: {}
+      properties:
+        seedType:
+          allOf:
+          - $ref: "#/components/schemas/OtherPurchasedSeedType"
+          description: The type of seed purchased.
+        quantityKilograms:
+          $ref: "#/components/schemas/Seed_quantityKilograms"
+      required:
+      - quantityKilograms
+      - seedType
+      title: Seed
+    Miscellaneous_quantity:
+      additionalProperties: {}
+      description: "The quantity purchased: the number of tags for animal ear tags,\
+        \ or kilograms (kg) for nylon netting. (number)"
+      properties:
+        value:
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "15.9"
+      x-units: number
+    Miscellaneous:
+      additionalProperties: {}
+      properties:
+        miscellaneousType:
+          allOf:
+          - $ref: "#/components/schemas/OtherPurchasedMiscellaneousType"
+          description: The type of miscellaneous item purchased.
+        quantity:
+          $ref: "#/components/schemas/Miscellaneous_quantity"
+      required:
+      - miscellaneousType
+      - quantity
+      title: Miscellaneous
+    Cleaning_chemicals_quantityKilograms:
+      additionalProperties: {}
+      description: "The mass of cleaning chemical purchased, in kilograms (kg). (kilograms\
+        \ chemical)"
+      properties:
+        value:
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "15.9"
+      x-units: kilograms chemical
+    Cleaning_chemicals:
+      additionalProperties: {}
+      properties:
+        cleaningChemicalType:
+          allOf:
+          - $ref: "#/components/schemas/OtherPurchasedCleaningChemicalType"
+          description: The type of cleaning chemical purchased.
+        quantityKilograms:
+          $ref: "#/components/schemas/Cleaning_chemicals_quantityKilograms"
+      required:
+      - cleaningChemicalType
+      - quantityKilograms
+      title: Cleaning chemicals
+    Pharmacy_chemicals_headTreated:
+      additionalProperties: {}
+      description: The number of animals treated with the pharmacy chemical. (head)
+      properties:
+        value:
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "15.9"
+      x-units: head
+    Pharmacy_chemicals:
+      additionalProperties: {}
+      properties:
+        pharmacyChemicalType:
+          allOf:
+          - $ref: "#/components/schemas/OtherPurchasedPharmacyChemicalType"
+          description: The type of pharmacy chemical treatment used.
+        headTreated:
+          $ref: "#/components/schemas/Pharmacy_chemicals_headTreated"
+      required:
+      - headTreated
+      - pharmacyChemicalType
+      title: Pharmacy chemicals
+    Custom_emissions_factor_quantity:
       additionalProperties: {}
       description: "The quantity of the goods or services purchased, in any appropriate\
         \ unit. Note that the unit MUST correspond with the unit of the provided emissions\
@@ -5786,7 +6654,7 @@ components:
       x-modules:
       - "15.9"
       x-units: number
-    post_beef_request_herds_inner_otherPurchasedGoodsAndServices_inner_emissionFactor:
+    Custom_emissions_factor_emissionFactor:
       additionalProperties: {}
       description: "The emissions factor for the purchased goods or services, per\
         \ unit of good or service. (tonnes CO2e)"
@@ -5803,16 +6671,24 @@ components:
       x-modules:
       - "15.9"
       x-units: tonnes CO2e
-    post_beef_request_herds_inner_otherPurchasedGoodsAndServices_inner:
+    Custom_emissions_factor:
       additionalProperties: {}
       properties:
         quantity:
-          $ref: "#/components/schemas/post_beef_request_herds_inner_otherPurchasedGoodsAndServices_inner_quantity"
+          $ref: "#/components/schemas/Custom_emissions_factor_quantity"
         emissionFactor:
-          $ref: "#/components/schemas/post_beef_request_herds_inner_otherPurchasedGoodsAndServices_inner_emissionFactor"
+          $ref: "#/components/schemas/Custom_emissions_factor_emissionFactor"
       required:
       - emissionFactor
       - quantity
+      title: Custom emissions factor
+    post_beef_request_herds_inner_otherPurchasedGoodsAndServices_inner:
+      oneOf:
+      - $ref: "#/components/schemas/Seed"
+      - $ref: "#/components/schemas/Miscellaneous"
+      - $ref: "#/components/schemas/Cleaning_chemicals"
+      - $ref: "#/components/schemas/Pharmacy_chemicals"
+      - $ref: "#/components/schemas/Custom_emissions_factor"
     Method_1_2_unmanagedBurialTonnes:
       additionalProperties: {}
       description: Amount of waste disposed of through burial (tonnes solid waste)
@@ -6839,9 +7715,11 @@ components:
         services:
           $ref: "#/components/schemas/post_beef_request_herds_inner_services"
         otherPurchasedGoodsAndServices:
-          description: Data for any additional purchased goods or services that were
-            used within the reporting period for this enterprise that can't be captured
-            by other inputs.
+          description: "Data for any additional purchased goods or services that were\
+            \ used within the reporting period for this enterprise that can't be captured\
+            \ by other inputs. Each item is either a known good (seed, miscellaneous,\
+            \ cleaning chemical or pharmacy chemical) with a built-in emissions factor,\
+            \ or any other item with a custom emissions factor."
           items:
             $ref: "#/components/schemas/post_beef_request_herds_inner_otherPurchasedGoodsAndServices_inner"
           type: array
@@ -7050,6 +7928,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         purchasedFeed:
@@ -7081,6 +7964,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         purchasedMineralSupplements:
@@ -7112,6 +8000,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         fertiliser:
@@ -7143,6 +8036,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         agrichemicals:
@@ -7174,6 +8072,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         soilAmeliorants:
@@ -7205,6 +8108,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         services:
@@ -7236,6 +8144,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         solidWaste:
@@ -7267,6 +8180,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         fuel:
@@ -7298,6 +8216,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         electricity:
@@ -7329,6 +8252,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
         otherPurchasedGoodsAndServices:
@@ -7360,6 +8288,11 @@ components:
             - modules
             - modules
             quality: ""
+          intermediates:
+          - name: name
+            value: ""
+          - name: name
+            value: ""
           method: method
           amountGasKgMethod1: 3.616076749251911
       properties:
@@ -7592,6 +8525,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           total:
@@ -7755,6 +8693,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           manureManagementCH4:
@@ -7786,6 +8729,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           manureAtmosphericDepositionN2O:
@@ -7817,6 +8765,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           manureLeachingRunoffN2O:
@@ -7848,6 +8801,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           manureSoilDirectN2O:
@@ -7879,6 +8837,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           fuelTransportCO2:
@@ -7910,6 +8873,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           fuelTransportCH4:
@@ -7941,6 +8909,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           fuelTransportN2O:
@@ -7972,6 +8945,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           fuelStationaryCO2:
@@ -8003,6 +8981,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           fuelStationaryCH4:
@@ -8034,6 +9017,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           fuelStationaryN2O:
@@ -8065,6 +9053,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           limeCO2:
@@ -8096,6 +9089,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           inorganicFertiliserN2O:
@@ -8127,6 +9125,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           inorganicFertiliserCO2:
@@ -8158,6 +9161,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           organicFertiliserN2O:
@@ -8189,6 +9197,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           inorganicFertiliserAtmosphericDepositionN2O:
@@ -8220,6 +9233,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           organicFertiliserAtmosphericDepositionN2O:
@@ -8251,6 +9269,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           fertiliserLeachingAndRunoffN2O:
@@ -8282,6 +9305,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           residueLeachingAndRunoffN2O:
@@ -8313,6 +9341,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           pastureResidueN2O:
@@ -8344,6 +9377,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           solidWasteCO2:
@@ -8375,6 +9413,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           solidWasteCH4:
@@ -8406,6 +9449,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           solidWasteN2O:
@@ -8437,6 +9485,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           woodyCarbonStocksCO2:
@@ -8468,6 +9521,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           biomassBurningCH4:
@@ -8499,6 +9557,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           biomassBurningN2O:
@@ -8530,6 +9593,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           soilOrganicStockLossesCO2:
@@ -8561,6 +9629,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           harvestedWoodProductsCO2:
@@ -8592,6 +9665,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           nitrogenMineralisationSoilLossesN2O:
@@ -8623,6 +9701,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           leachingAndRunoffSoilLossesN2O:
@@ -8654,6 +9737,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           savannaFireWoodyCarbonStocksCO2e:
@@ -8685,6 +9773,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           savannaFireBiomassBurningCO2e:
@@ -8716,6 +9809,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           perennialWoodyCropsRemovalsCO2:
@@ -8747,6 +9845,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           perennialWoodyCropsEmissionsCO2:
@@ -8778,6 +9881,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
         scope2:
@@ -8810,6 +9918,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           total:
@@ -8846,6 +9959,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           purchasedFeed:
@@ -8877,6 +9995,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           purchasedMineralSupplements:
@@ -8908,6 +10031,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           fertiliser:
@@ -8939,6 +10067,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           agrichemicals:
@@ -8970,6 +10103,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           soilAmeliorants:
@@ -9001,6 +10139,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           services:
@@ -9032,6 +10175,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           solidWaste:
@@ -9063,6 +10211,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           fuel:
@@ -9094,6 +10247,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           electricity:
@@ -9125,6 +10283,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
           otherPurchasedGoodsAndServices:
@@ -9156,6 +10319,11 @@ components:
               - modules
               - modules
               quality: ""
+            intermediates:
+            - name: name
+              value: ""
+            - name: name
+              value: ""
             method: method
             amountGasKgMethod1: 3.616076749251911
         intermediate:
@@ -9224,6 +10392,11 @@ components:
                 - modules
                 - modules
                 quality: ""
+              intermediates:
+              - name: name
+                value: ""
+              - name: name
+                value: ""
               method: method
               amountGasKgMethod1: 3.616076749251911
             total:
@@ -9315,6 +10488,11 @@ components:
                 - modules
                 - modules
                 quality: ""
+              intermediates:
+              - name: name
+                value: ""
+              - name: name
+                value: ""
               method: method
               amountGasKgMethod1: 3.616076749251911
             total:
@@ -9523,6 +10701,12 @@ components:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisCurrentYearTonnesPerHectare"
         carbonMassInDebrisPreviousYearTonnesPerHectare:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisPreviousYearTonnesPerHectare"
+        massCH4FromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massCH4FromBiomassBurningTonnesPerHectare"
+        massN2OFromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massN2OFromBiomassBurningTonnesPerHectare"
+        areaBurntHectares:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__areaBurntHectares"
         isInLeachingZone:
           description: Is the activity in a leaching zone. See chapter 1.8.2 for more
             details on leaching zones.
@@ -9537,12 +10721,6 @@ components:
           - "16.2"
           - "16.3"
           - "16.4"
-        massCH4FromBiomassBurningTonnesPerHectare:
-          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massCH4FromBiomassBurningTonnesPerHectare"
-        massN2OFromBiomassBurningTonnesPerHectare:
-          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massN2OFromBiomassBurningTonnesPerHectare"
-        areaBurntHectares:
-          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__areaBurntHectares"
         type:
           enum:
           - landClearingForestToCropland
@@ -9580,6 +10758,12 @@ components:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisCurrentYearTonnesPerHectare"
         carbonMassInDebrisPreviousYearTonnesPerHectare:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisPreviousYearTonnesPerHectare"
+        massCH4FromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massCH4FromBiomassBurningTonnesPerHectare"
+        massN2OFromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massN2OFromBiomassBurningTonnesPerHectare"
+        areaBurntHectares:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__areaBurntHectares"
         isInLeachingZone:
           description: Is the activity in a leaching zone. See chapter 1.8.2 for more
             details on leaching zones.
@@ -9594,12 +10778,6 @@ components:
           - "16.2"
           - "16.3"
           - "16.4"
-        massCH4FromBiomassBurningTonnesPerHectare:
-          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massCH4FromBiomassBurningTonnesPerHectare"
-        massN2OFromBiomassBurningTonnesPerHectare:
-          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massN2OFromBiomassBurningTonnesPerHectare"
-        areaBurntHectares:
-          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__areaBurntHectares"
         type:
           enum:
           - landClearingForestToGrassland
@@ -9637,6 +10815,12 @@ components:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisCurrentYearTonnesPerHectare"
         carbonMassInDebrisPreviousYearTonnesPerHectare:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisPreviousYearTonnesPerHectare"
+        massCH4FromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massCH4FromBiomassBurningTonnesPerHectare"
+        massN2OFromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massN2OFromBiomassBurningTonnesPerHectare"
+        areaBurntHectares:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__areaBurntHectares"
         isInLeachingZone:
           description: Is the activity in a leaching zone. See chapter 1.8.2 for more
             details on leaching zones.
@@ -9651,12 +10835,6 @@ components:
           - "16.2"
           - "16.3"
           - "16.4"
-        massCH4FromBiomassBurningTonnesPerHectare:
-          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massCH4FromBiomassBurningTonnesPerHectare"
-        massN2OFromBiomassBurningTonnesPerHectare:
-          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massN2OFromBiomassBurningTonnesPerHectare"
-        areaBurntHectares:
-          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__areaBurntHectares"
         type:
           enum:
           - landClearingForestToSettlements
@@ -9695,16 +10873,25 @@ components:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisCurrentYearTonnesPerHectare"
         carbonMassInDebrisPreviousYearTonnesPerHectare:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisPreviousYearTonnesPerHectare"
+        massCH4FromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massCH4FromBiomassBurningTonnesPerHectare"
+        massN2OFromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massN2OFromBiomassBurningTonnesPerHectare"
+        areaBurntHectares:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__areaBurntHectares"
         type:
           enum:
           - revegetationByPlanting
           type: string
       required:
       - activityAreaHectares
+      - areaBurntHectares
       - carbonMassInDebrisCurrentYearTonnesPerHectare
       - carbonMassInDebrisPreviousYearTonnesPerHectare
       - carbonMassInTreesCurrentYearTonnesPerHectare
       - carbonMassInTreesPreviousYearTonnesPerHectare
+      - massCH4FromBiomassBurningTonnesPerHectare
+      - massN2OFromBiomassBurningTonnesPerHectare
       - type
       title: Revegetation by planting
     Human_induced_natural_regeneration:
@@ -9720,16 +10907,25 @@ components:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisCurrentYearTonnesPerHectare"
         carbonMassInDebrisPreviousYearTonnesPerHectare:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisPreviousYearTonnesPerHectare"
+        massCH4FromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massCH4FromBiomassBurningTonnesPerHectare"
+        massN2OFromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massN2OFromBiomassBurningTonnesPerHectare"
+        areaBurntHectares:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__areaBurntHectares"
         type:
           enum:
           - humanInducedNaturalRegeneration
           type: string
       required:
       - activityAreaHectares
+      - areaBurntHectares
       - carbonMassInDebrisCurrentYearTonnesPerHectare
       - carbonMassInDebrisPreviousYearTonnesPerHectare
       - carbonMassInTreesCurrentYearTonnesPerHectare
       - carbonMassInTreesPreviousYearTonnesPerHectare
+      - massCH4FromBiomassBurningTonnesPerHectare
+      - massN2OFromBiomassBurningTonnesPerHectare
       - type
       title: Human-induced natural regeneration
     From_FullCAM_simulation_carbonMassFromFullCAMTonnesPerHectare:
@@ -9808,6 +11004,12 @@ components:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisCurrentYearTonnesPerHectare"
         carbonMassInDebrisPreviousYearTonnesPerHectare:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisPreviousYearTonnesPerHectare"
+        massCH4FromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massCH4FromBiomassBurningTonnesPerHectare"
+        massN2OFromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massN2OFromBiomassBurningTonnesPerHectare"
+        areaBurntHectares:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__areaBurntHectares"
         carbonMassOfWoodProducts:
           $ref: "#/components/schemas/Farm_forestry_carbonMassOfWoodProducts"
         type:
@@ -9816,11 +11018,14 @@ components:
           type: string
       required:
       - activityAreaHectares
+      - areaBurntHectares
       - carbonMassInDebrisCurrentYearTonnesPerHectare
       - carbonMassInDebrisPreviousYearTonnesPerHectare
       - carbonMassInTreesCurrentYearTonnesPerHectare
       - carbonMassInTreesPreviousYearTonnesPerHectare
       - carbonMassOfWoodProducts
+      - massCH4FromBiomassBurningTonnesPerHectare
+      - massN2OFromBiomassBurningTonnesPerHectare
       - type
       title: Farm forestry
     Plantation_forestry:
@@ -9836,6 +11041,12 @@ components:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisCurrentYearTonnesPerHectare"
         carbonMassInDebrisPreviousYearTonnesPerHectare:
           $ref: "#/components/schemas/Land_clearing__forest_to_cropland__carbonMassInDebrisPreviousYearTonnesPerHectare"
+        massCH4FromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massCH4FromBiomassBurningTonnesPerHectare"
+        massN2OFromBiomassBurningTonnesPerHectare:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__massN2OFromBiomassBurningTonnesPerHectare"
+        areaBurntHectares:
+          $ref: "#/components/schemas/Land_clearing__forest_to_cropland__areaBurntHectares"
         carbonMassOfWoodProducts:
           $ref: "#/components/schemas/Farm_forestry_carbonMassOfWoodProducts"
         type:
@@ -9844,11 +11055,14 @@ components:
           type: string
       required:
       - activityAreaHectares
+      - areaBurntHectares
       - carbonMassInDebrisCurrentYearTonnesPerHectare
       - carbonMassInDebrisPreviousYearTonnesPerHectare
       - carbonMassInTreesCurrentYearTonnesPerHectare
       - carbonMassInTreesPreviousYearTonnesPerHectare
       - carbonMassOfWoodProducts
+      - massCH4FromBiomassBurningTonnesPerHectare
+      - massN2OFromBiomassBurningTonnesPerHectare
       - type
       title: Plantation forestry
     LandUseInput_activities_inner:
@@ -12617,16 +13831,6 @@ components:
       - fuelType
       - vehicleType
       title: Off-road agriculture and forestry equipment
-    Litres_based_fuel:
-      oneOf:
-      - $ref: "#/components/schemas/Cars_and_light_commercial_vehicles"
-      - $ref: "#/components/schemas/Cars_and_light_commercial_vehicles__pre_2004_"
-      - $ref: "#/components/schemas/Light_duty_vehicles"
-      - $ref: "#/components/schemas/Heavy_duty_vehicles"
-      - $ref: "#/components/schemas/Aviation"
-      - $ref: "#/components/schemas/Vessel"
-      - $ref: "#/components/schemas/Off_road_agriculture_and_forestry_equipment"
-      title: Litres-based fuel
     Compressed_natural_gas__CNG_:
       properties:
         vehicleType:
@@ -12651,7 +13855,13 @@ components:
       title: Compressed natural gas (CNG)
     FuelInput_transport_inner:
       oneOf:
-      - $ref: "#/components/schemas/Litres_based_fuel"
+      - $ref: "#/components/schemas/Cars_and_light_commercial_vehicles"
+      - $ref: "#/components/schemas/Cars_and_light_commercial_vehicles__pre_2004_"
+      - $ref: "#/components/schemas/Light_duty_vehicles"
+      - $ref: "#/components/schemas/Heavy_duty_vehicles"
+      - $ref: "#/components/schemas/Aviation"
+      - $ref: "#/components/schemas/Vessel"
+      - $ref: "#/components/schemas/Off_road_agriculture_and_forestry_equipment"
       - $ref: "#/components/schemas/Compressed_natural_gas__CNG_"
     Solid_fuels_amountTonnes:
       additionalProperties: false
@@ -12750,15 +13960,9 @@ components:
       - fuelClass
       - fuelType
       title: Quantity by mass
-    Liquid_fuels:
-      oneOf:
-      - $ref: "#/components/schemas/Quantity_by_volume_11"
-      - $ref: "#/components/schemas/Quantity_by_mass_11"
-      title: Liquid fuels
-    Gaseous_fuels__natural_gas__amountKilolitres:
+    Gaseous_fuels_amountCubicMetres:
       additionalProperties: false
-      description: Quantity of natural gas consumed by stationary equipment (cubic
-        metres fuel)
+      description: Volume of gas consumed by stationary equipment (cubic metres fuel)
       properties:
         value:
           minimum: 0
@@ -12773,7 +13977,7 @@ components:
       - "8.2"
       - "15.10"
       x-units: cubic metres fuel
-    Gaseous_fuels__natural_gas_:
+    Gaseous_fuels:
       additionalProperties: false
       properties:
         fuelClass:
@@ -12781,21 +13985,26 @@ components:
           - Gaseous fuels
           type: string
         fuelType:
-          enum:
-          - Natural gas
-          type: string
-        amountKilolitres:
-          $ref: "#/components/schemas/Gaseous_fuels__natural_gas__amountKilolitres"
+          allOf:
+          - $ref: "#/components/schemas/FuelStationaryGaseousType"
+          description: Type of gaseous fuel used in stationary equipment. Natural
+            gas is natural gas distributed in a pipeline
+          x-modules:
+          - "8.2"
+          - "15.10"
+        amountCubicMetres:
+          $ref: "#/components/schemas/Gaseous_fuels_amountCubicMetres"
       required:
-      - amountKilolitres
+      - amountCubicMetres
       - fuelClass
       - fuelType
-      title: Gaseous fuels (natural gas)
+      title: Gaseous fuels
     FuelInput_stationary_inner:
       oneOf:
       - $ref: "#/components/schemas/Solid_fuels"
-      - $ref: "#/components/schemas/Liquid_fuels"
-      - $ref: "#/components/schemas/Gaseous_fuels__natural_gas_"
+      - $ref: "#/components/schemas/Quantity_by_volume_11"
+      - $ref: "#/components/schemas/Quantity_by_mass_11"
+      - $ref: "#/components/schemas/Gaseous_fuels"
     Regionless_feed_type_amountTonnes:
       additionalProperties: false
       description: Quantity of this type of feed purchased. (tonnes purchased feed)
@@ -12977,6 +14186,7 @@ components:
           - Lucerne hay
           - Oaten hay
           - Pasture hay
+          - Whole Sardines
           type: string
         region:
           description: The region of origin of the purchased feed
@@ -13067,8 +14277,9 @@ components:
       - region
       - type
       title: Purchased from WA
-    Regional_feed_type:
+    Livestock_feed:
       oneOf:
+      - $ref: "#/components/schemas/Regionless_feed_type"
       - $ref: "#/components/schemas/Purchased_from_Brazil"
       - $ref: "#/components/schemas/Purchased_from_Australia"
       - $ref: "#/components/schemas/Purchased_from_NSW"
@@ -13078,11 +14289,6 @@ components:
       - $ref: "#/components/schemas/Purchased_from_TAS"
       - $ref: "#/components/schemas/Purchased_from_VIC"
       - $ref: "#/components/schemas/Purchased_from_WA"
-      title: Regional feed type
-    Livestock_feed:
-      oneOf:
-      - $ref: "#/components/schemas/Regionless_feed_type"
-      - $ref: "#/components/schemas/Regional_feed_type"
       title: Livestock feed
     Aquaculture_feed:
       additionalProperties: false
@@ -13100,7 +14306,7 @@ components:
       - type
       title: Aquaculture feed
     Method_1__by_feed_type_:
-      oneOf:
+      anyOf:
       - $ref: "#/components/schemas/Livestock_feed"
       - $ref: "#/components/schemas/Aquaculture_feed"
       title: Method 1 (by feed type)
@@ -13286,16 +14492,6 @@ components:
       - fuelType
       - vehicleType
       title: Off-road agriculture and forestry equipment
-    Litres_based_fuel_1:
-      oneOf:
-      - $ref: "#/components/schemas/Cars_and_light_commercial_vehicles_1"
-      - $ref: "#/components/schemas/Cars_and_light_commercial_vehicles__pre_2004__1"
-      - $ref: "#/components/schemas/Light_duty_vehicles_1"
-      - $ref: "#/components/schemas/Heavy_duty_vehicles_1"
-      - $ref: "#/components/schemas/Aviation_1"
-      - $ref: "#/components/schemas/Vessel_1"
-      - $ref: "#/components/schemas/Off_road_agriculture_and_forestry_equipment_1"
-      title: Litres-based fuel
     Compressed_natural_gas__CNG__1:
       properties:
         vehicleType:
@@ -13319,7 +14515,13 @@ components:
       title: Compressed natural gas (CNG)
     ServicesFuelInput_transport_inner:
       oneOf:
-      - $ref: "#/components/schemas/Litres_based_fuel_1"
+      - $ref: "#/components/schemas/Cars_and_light_commercial_vehicles_1"
+      - $ref: "#/components/schemas/Cars_and_light_commercial_vehicles__pre_2004__1"
+      - $ref: "#/components/schemas/Light_duty_vehicles_1"
+      - $ref: "#/components/schemas/Heavy_duty_vehicles_1"
+      - $ref: "#/components/schemas/Aviation_1"
+      - $ref: "#/components/schemas/Vessel_1"
+      - $ref: "#/components/schemas/Off_road_agriculture_and_forestry_equipment_1"
       - $ref: "#/components/schemas/Compressed_natural_gas__CNG__1"
     Solid_fuels_1_amountTonnes:
       additionalProperties: false
@@ -13397,15 +14599,9 @@ components:
       - fuelClass
       - fuelType
       title: Quantity by mass
-    Liquid_fuels_1:
-      oneOf:
-      - $ref: "#/components/schemas/Quantity_by_volume_12"
-      - $ref: "#/components/schemas/Quantity_by_mass_12"
-      title: Liquid fuels
-    Gaseous_fuels__natural_gas__1_amountKilolitres:
+    Gaseous_fuels_1_amountCubicMetres:
       additionalProperties: false
-      description: Quantity of natural gas consumed by stationary equipment (cubic
-        metres fuel)
+      description: Volume of gas consumed by stationary equipment (cubic metres fuel)
       properties:
         value:
           minimum: 0
@@ -13419,7 +14615,7 @@ components:
       x-modules:
       - "15.7"
       x-units: cubic metres fuel
-    Gaseous_fuels__natural_gas__1:
+    Gaseous_fuels_1:
       additionalProperties: false
       properties:
         fuelClass:
@@ -13427,21 +14623,25 @@ components:
           - Gaseous fuels
           type: string
         fuelType:
-          enum:
-          - Natural gas
-          type: string
-        amountKilolitres:
-          $ref: "#/components/schemas/Gaseous_fuels__natural_gas__1_amountKilolitres"
+          allOf:
+          - $ref: "#/components/schemas/FuelStationaryGaseousType"
+          description: Type of gaseous fuel used in stationary equipment. Natural
+            gas is natural gas distributed in a pipeline
+          x-modules:
+          - "15.7"
+        amountCubicMetres:
+          $ref: "#/components/schemas/Gaseous_fuels_1_amountCubicMetres"
       required:
-      - amountKilolitres
+      - amountCubicMetres
       - fuelClass
       - fuelType
-      title: Gaseous fuels (natural gas)
+      title: Gaseous fuels
     ServicesFuelInput_stationary_inner:
       oneOf:
       - $ref: "#/components/schemas/Solid_fuels_1"
-      - $ref: "#/components/schemas/Liquid_fuels_1"
-      - $ref: "#/components/schemas/Gaseous_fuels__natural_gas__1"
+      - $ref: "#/components/schemas/Quantity_by_volume_12"
+      - $ref: "#/components/schemas/Quantity_by_mass_12"
+      - $ref: "#/components/schemas/Gaseous_fuels_1"
     Scope_3_method_1_massAppliedKilograms:
       additionalProperties: false
       description: "Mass of inorganic fertiliser applied. This value is distinct from\
@@ -13536,7 +14736,10 @@ components:
         componentType:
           allOf:
           - $ref: "#/components/schemas/InorganicFertiliserComponentTypeNonRegional"
-          description: Type of inorganic fertiliser component
+          description: "Type of inorganic fertiliser component. For a component like\
+            \ 'Nitrogen - Ammonia', it is the actual amount of Nitrogen (also called\
+            \ ammoniacal Nitrogen) in the component that is being applied, not the\
+            \ amount of Ammonia."
           x-modules:
           - "5.1"
           - "15.4"
@@ -13544,11 +14747,28 @@ components:
       - componentType
       - fractionOfFertiliser
       title: Without origin region
-    Known_component:
-      oneOf:
-      - $ref: "#/components/schemas/With_origin_region"
-      - $ref: "#/components/schemas/Without_origin_region"
-      title: Known component
+    Unknown_component__custom_emission_factor__fractionOfFertiliser:
+      additionalProperties: false
+      description: "Fraction of this component of the inorganic fertiliser that is\
+        \ being applied, by weight. This input is only allowed if the component includes\
+        \ no Nitrogen or Urea. It will only count towards scope 3 emissions, via your\
+        \ custom emissions factor value (0-1)"
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.1"
+      - "5.5"
+      - "15.4"
+      x-units: 0-1
     Unknown_component__custom_emission_factor__emissionFactor:
       additionalProperties: false
       description: Emission factor for inorganic fertiliser component (kilograms CO2e
@@ -13570,7 +14790,7 @@ components:
       additionalProperties: false
       properties:
         fractionOfFertiliser:
-          $ref: "#/components/schemas/With_origin_region_fractionOfFertiliser"
+          $ref: "#/components/schemas/Unknown_component__custom_emission_factor__fractionOfFertiliser"
         emissionFactor:
           $ref: "#/components/schemas/Unknown_component__custom_emission_factor__emissionFactor"
       required:
@@ -13579,7 +14799,8 @@ components:
       title: Unknown component (custom emission factor)
     Scope_3_method_1_components_inner:
       oneOf:
-      - $ref: "#/components/schemas/Known_component"
+      - $ref: "#/components/schemas/With_origin_region"
+      - $ref: "#/components/schemas/Without_origin_region"
       - $ref: "#/components/schemas/Unknown_component__custom_emission_factor_"
     Scope_3_method_1:
       additionalProperties: false
@@ -13744,15 +14965,11 @@ components:
       - massPurchasedKilograms
       - scope3EmissionFactor
       title: Scope 3 method 2 (other fertiliser type)
-    Scope_3_method_2:
-      oneOf:
-      - $ref: "#/components/schemas/Scope_3_method_2__known_fertiliser_type_"
-      - $ref: "#/components/schemas/Scope_3_method_2__other_fertiliser_type_"
-      title: Scope 3 method 2
     Basic_production_system__scope_1_method_1__inorganic_applications_inner:
       oneOf:
       - $ref: "#/components/schemas/Scope_3_method_1"
-      - $ref: "#/components/schemas/Scope_3_method_2"
+      - $ref: "#/components/schemas/Scope_3_method_2__known_fertiliser_type_"
+      - $ref: "#/components/schemas/Scope_3_method_2__other_fertiliser_type_"
     Basic_production_system__scope_1_method_1__inorganic:
       additionalProperties: false
       properties:
@@ -13859,7 +15076,7 @@ components:
       - details
       - origin
       title: Traced manure
-    Untraced_manure_massAppliedKilograms:
+    Untraced_manure__known_type__massAppliedKilograms:
       additionalProperties: false
       description: Mass of organic fertiliser applied (kilograms organic fertiliser)
       properties:
@@ -13875,10 +15092,11 @@ components:
       x-modules:
       - "5.2"
       x-units: kilograms organic fertiliser
-    Untraced_manure_fractionNitrogen:
+    Untraced_manure__known_type__fractionNitrogen:
       additionalProperties: false
-      description: Custom nitrogen fraction for the organic fertiliser (kilograms
-        nitrogen per kilogram organic fertiliser)
+      description: "Custom nitrogen fraction for the organic fertiliser. When omitted,\
+        \ the default fraction for the fertiliser type is used (kilograms nitrogen\
+        \ per kilogram organic fertiliser)"
       properties:
         value:
           maximum: 1
@@ -13893,7 +15111,7 @@ components:
       x-modules:
       - "5.2"
       x-units: kilograms nitrogen per kilogram organic fertiliser
-    Untraced_manure:
+    Untraced_manure__known_type_:
       additionalProperties: false
       properties:
         origin:
@@ -13901,7 +15119,7 @@ components:
           - Untraced
           type: string
         massAppliedKilograms:
-          $ref: "#/components/schemas/Untraced_manure_massAppliedKilograms"
+          $ref: "#/components/schemas/Untraced_manure__known_type__massAppliedKilograms"
         organicFertiliserType:
           allOf:
           - $ref: "#/components/schemas/OrganicFertiliserType"
@@ -13909,16 +15127,60 @@ components:
           x-modules:
           - "5.2"
         fractionNitrogen:
-          $ref: "#/components/schemas/Untraced_manure_fractionNitrogen"
+          $ref: "#/components/schemas/Untraced_manure__known_type__fractionNitrogen"
       required:
       - massAppliedKilograms
       - organicFertiliserType
       - origin
-      title: Untraced manure
+      title: Untraced manure (known type)
+    Untraced_manure__other_type__fractionNitrogen:
+      additionalProperties: false
+      description: Nitrogen fraction for the organic fertiliser. Required as there
+        is no default for this fertiliser type (kilograms nitrogen per kilogram organic
+        fertiliser)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      x-units: kilograms nitrogen per kilogram organic fertiliser
+    Untraced_manure__other_type_:
+      additionalProperties: false
+      properties:
+        origin:
+          enum:
+          - Untraced
+          type: string
+        massAppliedKilograms:
+          $ref: "#/components/schemas/Untraced_manure__known_type__massAppliedKilograms"
+        organicFertiliserType:
+          allOf:
+          - $ref: "#/components/schemas/OrganicFertiliserTypeWithoutDefaults"
+          description: "Type of organic fertiliser, for which no default nitrogen\
+            \ fraction is available"
+          x-modules:
+          - "5.2"
+        fractionNitrogen:
+          $ref: "#/components/schemas/Untraced_manure__other_type__fractionNitrogen"
+      required:
+      - fractionNitrogen
+      - massAppliedKilograms
+      - organicFertiliserType
+      - origin
+      title: Untraced manure (other type)
     OrganicFertiliserInput_origin:
       oneOf:
       - $ref: "#/components/schemas/Traced_manure"
-      - $ref: "#/components/schemas/Untraced_manure"
+      - $ref: "#/components/schemas/Untraced_manure__known_type_"
+      - $ref: "#/components/schemas/Untraced_manure__other_type_"
     Pigs_manure_herds_inner_classes_boars_head:
       additionalProperties: false
       description: Number of animals in this class (head)
@@ -13975,765 +15237,6 @@ components:
       - "5.4"
       - "5.5"
       x-units: kilograms nitrogen per head per day
-    Method_1__solids_separation_flag__outdoorAndFreeRange:
-      additionalProperties: false
-      description: "Fraction of manure (excluding solids separated in pre-treatment,\
-        \ if solid separation occurred) that was directly deposited outdoors. (0-1)"
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__solidStorage_manureAllocated:
-      additionalProperties: false
-      description: "Fraction of manure (excluding solids separated in pre-treatment,\
-        \ if solid separation occurred) that was treated in solid storage (0-1)"
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_directApplication:
-      additionalProperties: false
-      description: Fraction of manure initially managed in solid storage that was
-        then directly applied to soil. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_anaerobicLagoon:
-      additionalProperties: false
-      description: Fraction of manure initially managed in solid storage that was
-        then treated in an uncovered anaerobic lagoon. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_digester:
-      additionalProperties: false
-      description: Fraction of manure initially managed in solid storage that was
-        then treated in a digester/covered anaerobic lagoon. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_pitStorage:
-      additionalProperties: false
-      description: Fraction of manure initially managed in solid storage that was
-        then treated in pit storage (short hydraulic retention tank (HRT) < 1 month)
-        (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations:
-      additionalProperties: false
-      properties:
-        directApplication:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_directApplication"
-        anaerobicLagoon:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_anaerobicLagoon"
-        digester:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_digester"
-        pitStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_pitStorage"
-      required:
-      - anaerobicLagoon
-      - digester
-      - directApplication
-      - pitStorage
-    Method_1__solids_separation_flag__solidStorage:
-      additionalProperties: false
-      properties:
-        manureAllocated:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_manureAllocated"
-        treatmentStage2Allocations:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations"
-      required:
-      - manureAllocated
-      - treatmentStage2Allocations
-    Method_1__solids_separation_flag__deepLitter_manureAllocated:
-      additionalProperties: false
-      description: "Fraction of manure (excluding solids separated in pre-treatment,\
-        \ if solid separation occurred) that was treated in deep litter (0-1)"
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_directApplication:
-      additionalProperties: false
-      description: Fraction of manure initially managed in deep litter that was then
-        directly applied to soil. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_anaerobicLagoon:
-      additionalProperties: false
-      description: Fraction of manure initially managed in deep litter that was then
-        treated in an uncovered anaerobic lagoon. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_digester:
-      additionalProperties: false
-      description: Fraction of manure initially managed in deep litter that was then
-        treated in a digester/covered anaerobic lagoon. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_pitStorage:
-      additionalProperties: false
-      description: Fraction of manure initially managed in deep litter that was then
-        treated in pit storage (short hydraulic retention tank (HRT) < 1 month) (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_solidStorage:
-      additionalProperties: false
-      description: Fraction of manure that was secondarily treated in solid storage.
-        (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations:
-      additionalProperties: false
-      description: "Describe any manure that was managed in deep litter, and where\
-        \ that manure was managed after being treated initially. If any manure entered\
-        \ this system, the allocations of manure out of this system must add to 1."
-      properties:
-        directApplication:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_directApplication"
-        anaerobicLagoon:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_anaerobicLagoon"
-        digester:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_digester"
-        pitStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_pitStorage"
-        solidStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_solidStorage"
-      required:
-      - anaerobicLagoon
-      - digester
-      - directApplication
-      - pitStorage
-      - solidStorage
-    Method_1__solids_separation_flag__deepLitter:
-      additionalProperties: false
-      properties:
-        manureAllocated:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_manureAllocated"
-        treatmentStage2Allocations:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations"
-      required:
-      - manureAllocated
-      - treatmentStage2Allocations
-    Method_1__solids_separation_flag__anaerobicLagoon_manureAllocated:
-      additionalProperties: false
-      description: "Fraction of manure (excluding solids separated in pre-treatment,\
-        \ if solid separation occurred) that was treated in an uncovered anaerobic\
-        \ lagoon (0-1)"
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_directApplication:
-      additionalProperties: false
-      description: Fraction of manure initially managed in an uncovered anaerobic
-        lagoon that was then directly applied to soil. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_digester:
-      additionalProperties: false
-      description: Fraction of manure initially managed in an uncovered anaerobic
-        lagoon that was then treated in a digester/covered anaerobic lagoon. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_pitStorage:
-      additionalProperties: false
-      description: Fraction of manure initially managed in an uncovered anaerobic
-        lagoon that was then treated in pit storage (short hydraulic retention tank
-        (HRT) < 1 month) (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations:
-      additionalProperties: false
-      properties:
-        directApplication:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_directApplication"
-        digester:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_digester"
-        pitStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_pitStorage"
-        solidStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_solidStorage"
-      required:
-      - digester
-      - directApplication
-      - pitStorage
-      - solidStorage
-    Method_1__solids_separation_flag__anaerobicLagoon:
-      additionalProperties: false
-      properties:
-        manureAllocated:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_manureAllocated"
-        treatmentStage2Allocations:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations"
-        solidsSeparatedPreTreatment:
-          description: If solids produced by these pigs were separated by pre-treatment
-            of manure (before flowing into the primary MMS).
-          type: boolean
-          x-modules:
-          - "5.2"
-          - "5.4"
-          - "5.5"
-      required:
-      - manureAllocated
-      - solidsSeparatedPreTreatment
-      - treatmentStage2Allocations
-    Method_1__solids_separation_flag__digester_manureAllocated:
-      additionalProperties: false
-      description: "Fraction of manure (excluding solids separated in pre-treatment,\
-        \ if solid separation occurred) that was treated in a digester/covered anaerobic\
-        \ lagoon (0-1)"
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__digester_treatmentStage2Allocations_directApplication:
-      additionalProperties: false
-      description: Fraction of manure initially managed in a digester/covered anaerobic
-        lagoon that was then directly applied to soil. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__digester_treatmentStage2Allocations_anaerobicLagoon:
-      additionalProperties: false
-      description: Fraction of manure initially managed in a digester/covered anaerobic
-        lagoon that was then treated in an uncovered anaerobic lagoon. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__digester_treatmentStage2Allocations_pitStorage:
-      additionalProperties: false
-      description: Fraction of manure initially managed in a digester/covered anaerobic
-        lagoon that was then treated in pit storage (short hydraulic retention tank
-        (HRT) < 1 month) (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__digester_treatmentStage2Allocations:
-      additionalProperties: false
-      properties:
-        directApplication:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_treatmentStage2Allocations_directApplication"
-        anaerobicLagoon:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_treatmentStage2Allocations_anaerobicLagoon"
-        pitStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_treatmentStage2Allocations_pitStorage"
-        solidStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_solidStorage"
-      required:
-      - anaerobicLagoon
-      - directApplication
-      - pitStorage
-      - solidStorage
-    Method_1__solids_separation_flag__digester:
-      additionalProperties: false
-      properties:
-        manureAllocated:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_manureAllocated"
-        treatmentStage2Allocations:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_treatmentStage2Allocations"
-        solidsSeparatedPreTreatment:
-          description: If solids produced by these pigs were separated by pre-treatment
-            of manure (before flowing into the primary MMS).
-          type: boolean
-          x-modules:
-          - "5.2"
-          - "5.4"
-          - "5.5"
-      required:
-      - manureAllocated
-      - solidsSeparatedPreTreatment
-      - treatmentStage2Allocations
-    Method_1__solids_separation_flag__pitStorage_manureAllocated:
-      additionalProperties: false
-      description: "Fraction of manure (excluding solids separated in pre-treatment,\
-        \ if solid separation occurred) that was treated in pit storage (short hydraulic\
-        \ retention tank (HRT) < 1 month) (0-1)"
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_directApplication:
-      additionalProperties: false
-      description: Fraction of manure initially managed in pit storage that was then
-        directly applied to soil. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_anaerobicLagoon:
-      additionalProperties: false
-      description: Fraction of manure initially managed in pit storage that was then
-        treated in an uncovered anaerobic lagoon. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_digester:
-      additionalProperties: false
-      description: Fraction of manure initially managed in pit storage that was then
-        treated in a digester/covered anaerobic lagoon. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations:
-      additionalProperties: false
-      properties:
-        directApplication:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_directApplication"
-        anaerobicLagoon:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_anaerobicLagoon"
-        digester:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_digester"
-        solidStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_solidStorage"
-      required:
-      - anaerobicLagoon
-      - digester
-      - directApplication
-      - solidStorage
-    Method_1__solids_separation_flag__pitStorage:
-      additionalProperties: false
-      properties:
-        manureAllocated:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_manureAllocated"
-        treatmentStage2Allocations:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations"
-        solidsSeparatedPreTreatment:
-          description: If solids produced by these pigs were separated by pre-treatment
-            of manure (before flowing into the primary MMS).
-          type: boolean
-          x-modules:
-          - "5.2"
-          - "5.4"
-          - "5.5"
-      required:
-      - manureAllocated
-      - solidsSeparatedPreTreatment
-      - treatmentStage2Allocations
-    Method_1__solids_separation_flag_:
-      additionalProperties: false
-      properties:
-        outdoorAndFreeRange:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange"
-        solidStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage"
-        deepLitter:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter"
-        anaerobicLagoon:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon"
-        digester:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester"
-        pitStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage"
-      required:
-      - anaerobicLagoon
-      - deepLitter
-      - digester
-      - outdoorAndFreeRange
-      - pitStorage
-      - solidStorage
-      title: Method 1 (solids separation flag)
-    Method_2__measured_fractions__anaerobicLagoon_method2FractionNitrogenSeparatedPreTreatment:
-      additionalProperties: false
-      description: Fraction of nitrogen separated by pre-treatment of manure (before
-        flowing into the primary MMS). PigBal may be used to support the estimation
-        of this fraction. (0-1)
-      properties:
-        value:
-          maximum: 1
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: 0-1
-    Method_2__measured_fractions__anaerobicLagoon:
-      additionalProperties: false
-      properties:
-        manureAllocated:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_manureAllocated"
-        treatmentStage2Allocations:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations"
-        method2FractionNitrogenSeparatedPreTreatment:
-          $ref: "#/components/schemas/Method_2__measured_fractions__anaerobicLagoon_method2FractionNitrogenSeparatedPreTreatment"
-      required:
-      - manureAllocated
-      - method2FractionNitrogenSeparatedPreTreatment
-      - treatmentStage2Allocations
-    Method_2__measured_fractions__digester:
-      additionalProperties: false
-      properties:
-        manureAllocated:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_manureAllocated"
-        treatmentStage2Allocations:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_treatmentStage2Allocations"
-        method2FractionNitrogenSeparatedPreTreatment:
-          $ref: "#/components/schemas/Method_2__measured_fractions__anaerobicLagoon_method2FractionNitrogenSeparatedPreTreatment"
-      required:
-      - manureAllocated
-      - method2FractionNitrogenSeparatedPreTreatment
-      - treatmentStage2Allocations
-    Method_2__measured_fractions__pitStorage:
-      additionalProperties: false
-      properties:
-        manureAllocated:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_manureAllocated"
-        treatmentStage2Allocations:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations"
-        method2FractionNitrogenSeparatedPreTreatment:
-          $ref: "#/components/schemas/Method_2__measured_fractions__anaerobicLagoon_method2FractionNitrogenSeparatedPreTreatment"
-      required:
-      - manureAllocated
-      - method2FractionNitrogenSeparatedPreTreatment
-      - treatmentStage2Allocations
-    Method_2__measured_fractions_:
-      additionalProperties: false
-      properties:
-        outdoorAndFreeRange:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange"
-        solidStorage:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage"
-        deepLitter:
-          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter"
-        anaerobicLagoon:
-          $ref: "#/components/schemas/Method_2__measured_fractions__anaerobicLagoon"
-        digester:
-          $ref: "#/components/schemas/Method_2__measured_fractions__digester"
-        pitStorage:
-          $ref: "#/components/schemas/Method_2__measured_fractions__pitStorage"
-      required:
-      - anaerobicLagoon
-      - deepLitter
-      - digester
-      - outdoorAndFreeRange
-      - pitStorage
-      - solidStorage
-      title: Method 2 (measured fractions)
-    Pigs_manure_herds_inner_classes_boars_manureAllocations:
-      oneOf:
-      - $ref: "#/components/schemas/Method_1__solids_separation_flag_"
-      - $ref: "#/components/schemas/Method_2__measured_fractions_"
     Pigs_manure_herds_inner_classes_boars:
       additionalProperties: false
       properties:
@@ -14744,7 +15247,7 @@ components:
         method2DailyNitrogenWasteProductionKilograms:
           $ref: "#/components/schemas/Pigs_manure_herds_inner_classes_boars_method2DailyNitrogenWasteProductionKilograms"
         manureAllocations:
-          $ref: "#/components/schemas/Pigs_manure_herds_inner_classes_boars_manureAllocations"
+          $ref: "#/components/schemas/PigsClassManureAllocationsFertiliserInput"
       required:
       - durationDays
       - head
@@ -14965,6 +15468,44 @@ components:
           $ref: "#/components/schemas/Time_in_locations__method_1__production_system__classes_milkingCows"
         bullsLt1Weaned:
           $ref: "#/components/schemas/Time_in_locations__method_1__production_system__classes_milkingCows"
+    Time_in_locations__method_1__production_system__milkProduction_anyOf_method2PercentFatContent:
+      additionalProperties: false
+      description: Fat content in fat and protein corrected milk (number)
+      properties:
+        value:
+          maximum: 100
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: number
+    Time_in_locations__method_1__production_system__milkProduction_anyOf_method2PercentProteinContent:
+      additionalProperties: false
+      description: Protein content in fat and protein corrected milk (number)
+      properties:
+        value:
+          maximum: 100
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: number
     Time_in_locations__method_1__production_system__milkProduction_anyOf_litresPerHeadPerDay:
       additionalProperties: false
       description: Volume of milk produced for this class (litres milk per head per
@@ -14988,6 +15529,10 @@ components:
     Time_in_locations__method_1__production_system__milkProduction_anyOf:
       additionalProperties: false
       properties:
+        method2PercentFatContent:
+          $ref: "#/components/schemas/Time_in_locations__method_1__production_system__milkProduction_anyOf_method2PercentFatContent"
+        method2PercentProteinContent:
+          $ref: "#/components/schemas/Time_in_locations__method_1__production_system__milkProduction_anyOf_method2PercentProteinContent"
         litresPerHeadPerDay:
           $ref: "#/components/schemas/Time_in_locations__method_1__production_system__milkProduction_anyOf_litresPerHeadPerDay"
       required:
@@ -15012,53 +15557,15 @@ components:
       - "5.4"
       - "5.5"
       x-units: kilograms milk solids per head per day
-    Time_in_locations__method_1__production_system__milkProduction_anyOf_1_method2PercentFatContent:
-      additionalProperties: false
-      description: Fat content in fat and protein corrected milk (number)
-      properties:
-        value:
-          maximum: 100
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: number
-    Time_in_locations__method_1__production_system__milkProduction_anyOf_1_method2PercentProteinContent:
-      additionalProperties: false
-      description: Protein content in fat and protein corrected milk (number)
-      properties:
-        value:
-          maximum: 100
-          minimum: 0
-          type: number
-        quality:
-          allOf:
-          - $ref: "#/components/schemas/QualityTable"
-          default: {}
-      required:
-      - value
-      x-modules:
-      - "5.2"
-      - "5.4"
-      - "5.5"
-      x-units: number
     Time_in_locations__method_1__production_system__milkProduction_anyOf_1:
       additionalProperties: false
       properties:
+        method2PercentFatContent:
+          $ref: "#/components/schemas/Time_in_locations__method_1__production_system__milkProduction_anyOf_method2PercentFatContent"
+        method2PercentProteinContent:
+          $ref: "#/components/schemas/Time_in_locations__method_1__production_system__milkProduction_anyOf_method2PercentProteinContent"
         solidsKilogramsPerHeadPerDay:
           $ref: "#/components/schemas/Time_in_locations__method_1__production_system__milkProduction_anyOf_1_solidsKilogramsPerHeadPerDay"
-        method2PercentFatContent:
-          $ref: "#/components/schemas/Time_in_locations__method_1__production_system__milkProduction_anyOf_1_method2PercentFatContent"
-        method2PercentProteinContent:
-          $ref: "#/components/schemas/Time_in_locations__method_1__production_system__milkProduction_anyOf_1_method2PercentProteinContent"
       required:
       - solidsKilogramsPerHeadPerDay
     Time_in_locations__method_1__production_system__milkProduction:
@@ -16173,6 +16680,874 @@ components:
       - flocks
       - type
       title: Poultry manure
+    Method_1__solids_separation_flag__outdoorAndFreeRange_manureAllocated:
+      additionalProperties: false
+      description: "Fraction of manure (excluding solids separated in pre-treatment,\
+        \ if solid separation occurred) that was deposited outdoors (e.g. free range,\
+        \ pasture, paddock). This is treated as a dry lot treatment system (0-1)"
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_directApplication:
+      additionalProperties: false
+      description: Fraction of manure initially managed in dry lot that was then directly
+        applied to soil. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_anaerobicLagoon:
+      additionalProperties: false
+      description: Fraction of manure initially managed in dry lot that was then treated
+        in an uncovered anaerobic lagoon. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_digester:
+      additionalProperties: false
+      description: Fraction of manure initially managed in dry lot that was then treated
+        in a digester/covered anaerobic lagoon. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_pitStorage:
+      additionalProperties: false
+      description: Fraction of manure initially managed in dry lot that was then treated
+        in pit storage (short hydraulic retention tank (HRT) < 1 month) (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_solidStorage:
+      additionalProperties: false
+      description: Fraction of manure that was secondarily treated in solid storage.
+        (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations:
+      additionalProperties: false
+      description: "Describe any manure that was managed in dry lot, and where that\
+        \ manure was managed after being treated initially. If any manure entered\
+        \ this system, the allocations of manure out of this system must add to 1."
+      properties:
+        directApplication:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_directApplication"
+        anaerobicLagoon:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_anaerobicLagoon"
+        digester:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_digester"
+        pitStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_pitStorage"
+        solidStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_solidStorage"
+      required:
+      - anaerobicLagoon
+      - digester
+      - directApplication
+      - pitStorage
+      - solidStorage
+    Method_1__solids_separation_flag__outdoorAndFreeRange:
+      additionalProperties: false
+      properties:
+        manureAllocated:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_manureAllocated"
+        treatmentStage2Allocations:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations"
+      required:
+      - manureAllocated
+      - treatmentStage2Allocations
+    Method_1__solids_separation_flag__solidStorage_manureAllocated:
+      additionalProperties: false
+      description: "Fraction of manure (excluding solids separated in pre-treatment,\
+        \ if solid separation occurred) that was treated in solid storage (0-1)"
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_directApplication:
+      additionalProperties: false
+      description: Fraction of manure initially managed in solid storage that was
+        then directly applied to soil. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_anaerobicLagoon:
+      additionalProperties: false
+      description: Fraction of manure initially managed in solid storage that was
+        then treated in an uncovered anaerobic lagoon. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_digester:
+      additionalProperties: false
+      description: Fraction of manure initially managed in solid storage that was
+        then treated in a digester/covered anaerobic lagoon. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_pitStorage:
+      additionalProperties: false
+      description: Fraction of manure initially managed in solid storage that was
+        then treated in pit storage (short hydraulic retention tank (HRT) < 1 month)
+        (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations:
+      additionalProperties: false
+      properties:
+        directApplication:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_directApplication"
+        anaerobicLagoon:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_anaerobicLagoon"
+        digester:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_digester"
+        pitStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations_pitStorage"
+      required:
+      - anaerobicLagoon
+      - digester
+      - directApplication
+      - pitStorage
+    Method_1__solids_separation_flag__solidStorage:
+      additionalProperties: false
+      properties:
+        manureAllocated:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_manureAllocated"
+        treatmentStage2Allocations:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage_treatmentStage2Allocations"
+      required:
+      - manureAllocated
+      - treatmentStage2Allocations
+    Method_1__solids_separation_flag__deepLitter_manureAllocated:
+      additionalProperties: false
+      description: "Fraction of manure (excluding solids separated in pre-treatment,\
+        \ if solid separation occurred) that was treated in deep litter (0-1)"
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_directApplication:
+      additionalProperties: false
+      description: Fraction of manure initially managed in deep litter that was then
+        directly applied to soil. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_anaerobicLagoon:
+      additionalProperties: false
+      description: Fraction of manure initially managed in deep litter that was then
+        treated in an uncovered anaerobic lagoon. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_digester:
+      additionalProperties: false
+      description: Fraction of manure initially managed in deep litter that was then
+        treated in a digester/covered anaerobic lagoon. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_pitStorage:
+      additionalProperties: false
+      description: Fraction of manure initially managed in deep litter that was then
+        treated in pit storage (short hydraulic retention tank (HRT) < 1 month) (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations:
+      additionalProperties: false
+      description: "Describe any manure that was managed in deep litter, and where\
+        \ that manure was managed after being treated initially. If any manure entered\
+        \ this system, the allocations of manure out of this system must add to 1."
+      properties:
+        directApplication:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_directApplication"
+        anaerobicLagoon:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_anaerobicLagoon"
+        digester:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_digester"
+        pitStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations_pitStorage"
+        solidStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_solidStorage"
+      required:
+      - anaerobicLagoon
+      - digester
+      - directApplication
+      - pitStorage
+      - solidStorage
+    Method_1__solids_separation_flag__deepLitter:
+      additionalProperties: false
+      properties:
+        manureAllocated:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_manureAllocated"
+        treatmentStage2Allocations:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter_treatmentStage2Allocations"
+      required:
+      - manureAllocated
+      - treatmentStage2Allocations
+    Method_1__solids_separation_flag__anaerobicLagoon_manureAllocated:
+      additionalProperties: false
+      description: "Fraction of manure (excluding solids separated in pre-treatment,\
+        \ if solid separation occurred) that was treated in an uncovered anaerobic\
+        \ lagoon (0-1)"
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_directApplication:
+      additionalProperties: false
+      description: Fraction of manure initially managed in an uncovered anaerobic
+        lagoon that was then directly applied to soil. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_digester:
+      additionalProperties: false
+      description: Fraction of manure initially managed in an uncovered anaerobic
+        lagoon that was then treated in a digester/covered anaerobic lagoon. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_pitStorage:
+      additionalProperties: false
+      description: Fraction of manure initially managed in an uncovered anaerobic
+        lagoon that was then treated in pit storage (short hydraulic retention tank
+        (HRT) < 1 month) (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations:
+      additionalProperties: false
+      properties:
+        directApplication:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_directApplication"
+        digester:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_digester"
+        pitStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations_pitStorage"
+        solidStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_solidStorage"
+      required:
+      - digester
+      - directApplication
+      - pitStorage
+      - solidStorage
+    Method_1__solids_separation_flag__anaerobicLagoon:
+      additionalProperties: false
+      properties:
+        manureAllocated:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_manureAllocated"
+        treatmentStage2Allocations:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations"
+        solidsSeparatedPreTreatment:
+          description: If solids produced by these pigs were separated by pre-treatment
+            of manure (before flowing into the primary MMS).
+          type: boolean
+          x-modules:
+          - "5.2"
+          - "5.4"
+          - "5.5"
+      required:
+      - manureAllocated
+      - solidsSeparatedPreTreatment
+      - treatmentStage2Allocations
+    Method_1__solids_separation_flag__digester_manureAllocated:
+      additionalProperties: false
+      description: "Fraction of manure (excluding solids separated in pre-treatment,\
+        \ if solid separation occurred) that was treated in a digester/covered anaerobic\
+        \ lagoon (0-1)"
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__digester_treatmentStage2Allocations_directApplication:
+      additionalProperties: false
+      description: Fraction of manure initially managed in a digester/covered anaerobic
+        lagoon that was then directly applied to soil. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__digester_treatmentStage2Allocations_anaerobicLagoon:
+      additionalProperties: false
+      description: Fraction of manure initially managed in a digester/covered anaerobic
+        lagoon that was then treated in an uncovered anaerobic lagoon. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__digester_treatmentStage2Allocations_pitStorage:
+      additionalProperties: false
+      description: Fraction of manure initially managed in a digester/covered anaerobic
+        lagoon that was then treated in pit storage (short hydraulic retention tank
+        (HRT) < 1 month) (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__digester_treatmentStage2Allocations:
+      additionalProperties: false
+      properties:
+        directApplication:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_treatmentStage2Allocations_directApplication"
+        anaerobicLagoon:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_treatmentStage2Allocations_anaerobicLagoon"
+        pitStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_treatmentStage2Allocations_pitStorage"
+        solidStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_solidStorage"
+      required:
+      - anaerobicLagoon
+      - directApplication
+      - pitStorage
+      - solidStorage
+    Method_1__solids_separation_flag__digester:
+      additionalProperties: false
+      properties:
+        manureAllocated:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_manureAllocated"
+        treatmentStage2Allocations:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_treatmentStage2Allocations"
+        solidsSeparatedPreTreatment:
+          description: If solids produced by these pigs were separated by pre-treatment
+            of manure (before flowing into the primary MMS).
+          type: boolean
+          x-modules:
+          - "5.2"
+          - "5.4"
+          - "5.5"
+      required:
+      - manureAllocated
+      - solidsSeparatedPreTreatment
+      - treatmentStage2Allocations
+    Method_1__solids_separation_flag__pitStorage_manureAllocated:
+      additionalProperties: false
+      description: "Fraction of manure (excluding solids separated in pre-treatment,\
+        \ if solid separation occurred) that was treated in pit storage (short hydraulic\
+        \ retention tank (HRT) < 1 month) (0-1)"
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_directApplication:
+      additionalProperties: false
+      description: Fraction of manure initially managed in pit storage that was then
+        directly applied to soil. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_anaerobicLagoon:
+      additionalProperties: false
+      description: Fraction of manure initially managed in pit storage that was then
+        treated in an uncovered anaerobic lagoon. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_digester:
+      additionalProperties: false
+      description: Fraction of manure initially managed in pit storage that was then
+        treated in a digester/covered anaerobic lagoon. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations:
+      additionalProperties: false
+      properties:
+        directApplication:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_directApplication"
+        anaerobicLagoon:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_anaerobicLagoon"
+        digester:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations_digester"
+        solidStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange_treatmentStage2Allocations_solidStorage"
+      required:
+      - anaerobicLagoon
+      - digester
+      - directApplication
+      - solidStorage
+    Method_1__solids_separation_flag__pitStorage:
+      additionalProperties: false
+      properties:
+        manureAllocated:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_manureAllocated"
+        treatmentStage2Allocations:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations"
+        solidsSeparatedPreTreatment:
+          description: If solids produced by these pigs were separated by pre-treatment
+            of manure (before flowing into the primary MMS).
+          type: boolean
+          x-modules:
+          - "5.2"
+          - "5.4"
+          - "5.5"
+      required:
+      - manureAllocated
+      - solidsSeparatedPreTreatment
+      - treatmentStage2Allocations
+    Method_1__solids_separation_flag_:
+      additionalProperties: false
+      properties:
+        outdoorAndFreeRange:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange"
+        solidStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage"
+        deepLitter:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter"
+        anaerobicLagoon:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon"
+        digester:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester"
+        pitStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage"
+      required:
+      - anaerobicLagoon
+      - deepLitter
+      - digester
+      - outdoorAndFreeRange
+      - pitStorage
+      - solidStorage
+      title: Method 1 (solids separation flag)
+    Method_2__measured_fractions__anaerobicLagoon_method2FractionNitrogenSeparatedPreTreatment:
+      additionalProperties: false
+      description: Fraction of nitrogen separated by pre-treatment of manure (before
+        flowing into the primary MMS). PigBal may be used to support the estimation
+        of this fraction. (0-1)
+      properties:
+        value:
+          maximum: 1
+          minimum: 0
+          type: number
+        quality:
+          allOf:
+          - $ref: "#/components/schemas/QualityTable"
+          default: {}
+      required:
+      - value
+      x-modules:
+      - "5.2"
+      - "5.4"
+      - "5.5"
+      x-units: 0-1
+    Method_2__measured_fractions__anaerobicLagoon:
+      additionalProperties: false
+      properties:
+        manureAllocated:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_manureAllocated"
+        treatmentStage2Allocations:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__anaerobicLagoon_treatmentStage2Allocations"
+        method2FractionNitrogenSeparatedPreTreatment:
+          $ref: "#/components/schemas/Method_2__measured_fractions__anaerobicLagoon_method2FractionNitrogenSeparatedPreTreatment"
+      required:
+      - manureAllocated
+      - method2FractionNitrogenSeparatedPreTreatment
+      - treatmentStage2Allocations
+    Method_2__measured_fractions__digester:
+      additionalProperties: false
+      properties:
+        manureAllocated:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_manureAllocated"
+        treatmentStage2Allocations:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__digester_treatmentStage2Allocations"
+        method2FractionNitrogenSeparatedPreTreatment:
+          $ref: "#/components/schemas/Method_2__measured_fractions__anaerobicLagoon_method2FractionNitrogenSeparatedPreTreatment"
+      required:
+      - manureAllocated
+      - method2FractionNitrogenSeparatedPreTreatment
+      - treatmentStage2Allocations
+    Method_2__measured_fractions__pitStorage:
+      additionalProperties: false
+      properties:
+        manureAllocated:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_manureAllocated"
+        treatmentStage2Allocations:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__pitStorage_treatmentStage2Allocations"
+        method2FractionNitrogenSeparatedPreTreatment:
+          $ref: "#/components/schemas/Method_2__measured_fractions__anaerobicLagoon_method2FractionNitrogenSeparatedPreTreatment"
+      required:
+      - manureAllocated
+      - method2FractionNitrogenSeparatedPreTreatment
+      - treatmentStage2Allocations
+    Method_2__measured_fractions_:
+      additionalProperties: false
+      properties:
+        outdoorAndFreeRange:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__outdoorAndFreeRange"
+        solidStorage:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__solidStorage"
+        deepLitter:
+          $ref: "#/components/schemas/Method_1__solids_separation_flag__deepLitter"
+        anaerobicLagoon:
+          $ref: "#/components/schemas/Method_2__measured_fractions__anaerobicLagoon"
+        digester:
+          $ref: "#/components/schemas/Method_2__measured_fractions__digester"
+        pitStorage:
+          $ref: "#/components/schemas/Method_2__measured_fractions__pitStorage"
+      required:
+      - anaerobicLagoon
+      - deepLitter
+      - digester
+      - outdoorAndFreeRange
+      - pitStorage
+      - solidStorage
+      title: Method 2 (measured fractions)
     BeefScope1OutputPlusLULUCF_totalCO2:
       additionalProperties: false
       description: "Total CO2 scope 1 emissions, in tonnes-CO2e"

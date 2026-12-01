@@ -6,12 +6,12 @@ Create a config.yaml file similar to what is below, then run the following power
 
 ```yaml
 generatorName: csharp
-inputSpec: /var/folders/5f/p5_n7v8d10l948zk477b04qc0000gn/T/tmp.BywrnS0msn/openapi.json
+inputSpec: /var/folders/5f/p5_n7v8d10l948zk477b04qc0000gn/T/tmp.IZkedB8H26/openapi.json
 outputDir: out
 
 # https://openapi-generator.tech/docs/generators/csharp
 additionalProperties:
-  packageGuid: '{0059DDCD-84EF-40C4-ADA3-7EB082B60D4A}'
+  packageGuid: '{BB8781EC-E89B-4564-9C4C-E72997168BB4}'
 
 # https://openapi-generator.tech/docs/integrations/#github-integration
 # gitHost:
@@ -100,7 +100,7 @@ namespace YourProject
 
 ## Api Information
 - appName: AIA VEERG Emissions Calculator API - beef
-- appVersion: 1.1.0
+- appVersion: 1.2.0
 - appDescription: Emissions Calculators for various farming activities, implementing the VEERG guidance and methodology
 
 ## Build
