@@ -161,7 +161,7 @@ async function testBeefApi(): Promise<void> {
      * Test the beef API endpoint with valid input
      */
     
-    const basePath = "https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.1-beta";
+    const basePath = "https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.2.0";
     const certFile = "cert.pem";
     const keyFile = "key.pem";
     

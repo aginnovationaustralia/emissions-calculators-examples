@@ -255,7 +255,7 @@ namespace TestApi
                     client =>
                     {
                         // Set base address
-                        client.BaseAddress = new Uri("https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.1-beta");
+                        client.BaseAddress = new Uri("https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.2.0");
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                         client.DefaultRequestHeaders.Add("User-Agent", "EAP Integration Tester 1.0");
                     },
