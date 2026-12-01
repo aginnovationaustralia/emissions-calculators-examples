@@ -6,12 +6,12 @@ Create a config.yaml file similar to what is below, then run the following power
 
 ```yaml
 generatorName: csharp
-inputSpec: /var/folders/5f/p5_n7v8d10l948zk477b04qc0000gn/T/tmp.9guEfpA2KO/openapi.json
+inputSpec: /var/folders/5f/p5_n7v8d10l948zk477b04qc0000gn/T/tmp.IZkedB8H26/openapi.json
 outputDir: out
 
 # https://openapi-generator.tech/docs/generators/csharp
 additionalProperties:
-  packageGuid: '{FB89DC62-B3EA-4063-811A-491C66C2FF38}'
+  packageGuid: '{BB8781EC-E89B-4564-9C4C-E72997168BB4}'
 
 # https://openapi-generator.tech/docs/integrations/#github-integration
 # gitHost:

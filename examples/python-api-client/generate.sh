@@ -55,12 +55,15 @@ for (const name of ["OutputMethod1", "OutputMethod2"]) {
 fs.writeFileSync(file, JSON.stringify(spec));
 ' $SPEC_FILE
 
+# header-template only overrides the file header, leaving out the OpenAPI document version so a
+# version bump does not touch every generated file.
 # RESOLVE_INLINE_ENUMS turns any enum defined inline on a property into its own Python Enum class,
 # rather than a plain string checked by a validator.
 npm -g install @openapitools/openapi-generator-cli
 openapi-generator-cli generate \
   -i $SPEC_FILE \
   -g python \
+  -t header-template \
   -o $API_CLIENT_DIR \
   --global-property apiTests=false,apiDocs=false,modelTests=false,modelDocs=false \
   --inline-schema-options RESOLVE_INLINE_ENUMS=true

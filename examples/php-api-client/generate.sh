@@ -30,6 +30,7 @@ npm -g install @openapitools/openapi-generator-cli
 openapi-generator-cli generate \
   -i $SPEC_FILE \
   -g php-nextgen \
+  -t templates \
   -o $API_CLIENT_DIR \
   --global-property apiTests=false,apiDocs=false,modelTests=false,modelDocs=false
 
