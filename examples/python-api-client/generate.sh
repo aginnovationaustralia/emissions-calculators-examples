@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 API_CLIENT_DIR=api-client
-API_VERSION=${1:-1.1.0}
+API_VERSION=${1:-1.2.0}
 SPEC_NAME=${2:-beef}
 rm -rf $API_CLIENT_DIR
 
